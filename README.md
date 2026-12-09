@@ -1,61 +1,184 @@
 # WhatsApp Customer Complaint Reply Drafter
 
-A single-purpose web tool for small businesses that receive customer complaints on WhatsApp and want calm, polite, professional reply drafts in seconds—customized with your business name, manager name, and contact details via `config.env`.
+A focused web application that helps businesses create calm, professional, and empathetic replies to customer complaints received through WhatsApp.
 
----
+The application generates tailored response drafts using either Google Gemini or a built-in offline reply engine. It supports business branding, configurable contact details, custom response examples, and clear validation for setup and user input.
 
-## Setup Guide (For Clients)
+## Key Features
 
-**Step 1:** Download the project folder and unzip it to your Desktop or Documents folder.
+- **Professional complaint responses**: Produces empathetic, concise replies that acknowledge concerns without assigning blame.
+- **Business customization**: Applies your business name, manager name, support email, and support phone number.
+- **Flexible AI configuration**: Supports Google Gemini API integration with an offline fallback.
+- **WhatsApp-ready output**: Returns drafts that can be reviewed and pasted directly into WhatsApp.
+- **Custom response samples**: Allows businesses to guide output with their own JSON examples.
+- **Clear configuration feedback**: Displays actionable messages instead of technical Python errors.
+- **Automated testing**: Includes a test suite for core application behavior and validation.
 
-**Step 2:** Open `config.env` with Notepad, fill in your `BUSINESS_NAME`, `MANAGER_NAME`, `SUPPORT_EMAIL`, `SUPPORT_PHONE` (and optionally your `GEMINI_API_KEY`—leave it blank to use the built-in offline engine), then save and close the file.
+## Intended Users
 
-**Step 3:** Double-click `run.bat` to start the tool. Your browser will open automatically at `http://127.0.0.1:5000`—paste any customer complaint and click **Generate Reply**.
+This application is suitable for small and medium-sized businesses that regularly handle customer concerns, including:
 
-That is it. You never need to open or edit any Python or HTML code.
+- Courier and delivery services
+- Restaurants and food delivery businesses
+- Boda boda dispatch and transport teams
+- Hotels, Airbnb hosts, and short-stay property managers
+- Retail, e-commerce, and support teams
 
----
+## How It Works
 
-## Service Description
+1. A staff member enters a customer complaint.
+2. The application validates the message and configured settings.
+3. Gemini is used when a valid API key is configured.
+4. The built-in offline engine is used when Gemini is unavailable or not configured.
+5. The application presents a professional response draft for review before it is sent.
 
-### What It Does
-Turns angry, urgent, or sensitive customer WhatsApp complaints into calm, empathetic, blame-free reply drafts in seconds. Every reply acknowledges the customer's frustration, avoids blaming staff or external conditions, avoids reckless promises, gives a clear next step, and signs off automatically with your business name, manager name, and contact details. It works online with Google Gemini AI and automatically falls back to a built-in offline reply engine if your internet is down or no API key is configured.
+The application also includes client-side validation and a 3,000-character limit for submitted complaints.
 
-### Who It Is For
-Small and medium Kenyan businesses that handle customer service over WhatsApp—including courier and boda boda dispatch services, restaurants and food delivery kitchens, Airbnb and short-stay property hosts, and retail boutiques.
+## Requirements
 
-### What It Replaces
-- Spending 15 to 25 minutes per complaint deciding how to respond under pressure
-- Copy-pasting awkward, generic templates from Notes or Word documents
-- Inconsistent, defensive, or emotional staff replies that cost repeat customers or risk viral screenshots on social media
+### Local Installation
 
-### What It Costs
-- **Starter Branded Tool:** **KES 30,000 – KES 45,000** one-time setup (custom branding, `config.env` setup, and onboarding) + **KES 3,500 / month** optional maintenance and hosting support.
-- **Business Pro (Multi-Department):** **KES 65,000 – KES 90,000** one-time setup + **KES 7,500 – KES 12,000 / month** (multiple department presets, staff access, and monthly complaint analytics).
-- **Enterprise WhatsApp Co-Pilot:** **KES 150,000 – KES 250,000** one-time setup + **KES 20,000 – KES 35,000 / month** (WhatsApp Business Cloud API and ERP/order-system integration).
-- *Note:* When self-hosted locally via `run.bat` with your own Gemini API key, AI usage runs within Google's free tier or pennies per month—or KES 0 using the built-in offline engine.
+- Windows
+- Python 3.9 or newer
+- Internet access when using Gemini
+- A modern web browser
 
----
+### Cloud Deployment
 
-## Clear Error Messages (No Python Tracebacks)
+The repository includes deployment configuration for platforms such as Render:
 
-If a setting in `config.env` or an input is invalid, the tool explains the exact problem in plain language:
+- `Procfile`
+- `render.yaml`
+- `.env.example`
+- `config.env.example`
 
-| Situation | Message Shown to User |
+## Quick Start — Windows
+
+1. Download or clone the repository.
+
+   ```powershell
+   git clone https://github.com/branhamsimiyu8289/customer-complaint.git
+   cd customer-complaint
+   ```
+
+2. Copy `config.env.example` and rename the copy to `config.env`.
+
+3. Open `config.env` in Notepad or another text editor and complete the required values.
+
+4. Double-click `run.bat`.
+
+5. Open `http://127.0.0.1:5000` if the browser does not open automatically.
+
+No Python or HTML editing is required for normal client use.
+
+## Configuration
+
+### Core Settings
+
+| Setting | Description |
 | :--- | :--- |
-| Invalid `SUPPORT_EMAIL` in `config.env` | `"The SUPPORT_EMAIL in config.env ('...') does not look like a valid email address. Please enter an email like support@yourbusiness.co.ke or leave it blank."` |
-| Missing `SAMPLES_FILE` in `config.env` | `"Could not find your samples file ('...'). Check that SAMPLES_FILE in config.env points to an existing file, or leave SAMPLES_FILE blank to use built-in examples."` |
-| Invalid `PORT` in `config.env` | `"Invalid PORT setting in config.env ('...'). Please enter a whole number between 1 and 65535 (for example, 5000)."` |
-| Port already in use | `"Port 5000 is already in use by another program. Close the other window or set PORT=5001 in config.env."` |
-| Rejected Gemini API key | `"Your Gemini API key in config.env was rejected. Double-check GEMINI_API_KEY in config.env. Using the built-in offline reply engine for now."` |
-| Empty or oversized complaint | `"Please paste or type a customer complaint before clicking Generate Reply."` / `"Your message is ... characters long, which exceeds the 3,000-character limit."` |
+| `BUSINESS_NAME` | The business name included in generated replies |
+| `MANAGER_NAME` | The manager or team name used as a sign-off |
+| `SUPPORT_EMAIL` | Customer support email address |
+| `SUPPORT_PHONE` | Customer support telephone number |
+| `GEMINI_API_KEY` | Optional Google Gemini API key |
+| `PORT` | Local server port, for example `5000` |
+| `SAMPLES_FILE` | Optional path to a custom JSON response examples file |
 
----
+Example:
 
-## Automated Tests (For Developers)
+```dotenv
+BUSINESS_NAME=Example Business
+MANAGER_NAME=Customer Support Team
+SUPPORT_EMAIL=support@example.co.ke
+SUPPORT_PHONE=+254700000000
+GEMINI_API_KEY=
+PORT=5000
+SAMPLES_FILE=
+```
 
-Run the automated test suite from the `customer-complaint` project directory:
+Leave `GEMINI_API_KEY` blank to use the built-in offline reply engine.
+
+### Custom Examples
+
+Set `SAMPLES_FILE` to the path of a JSON file containing approved response examples. If the file is missing or invalid, the application provides a clear setup message or falls back to the built-in examples.
+
+## Running for Development
+
+Create a virtual environment and install dependencies:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Start the application:
+
+```powershell
+python app.py
+```
+
+Then open `http://127.0.0.1:5000`.
+
+## Automated Tests
+
+Run the test suite from the project directory:
 
 ```powershell
 python test_app.py
 ```
+
+The tests cover configuration, validation, response generation, fallback behavior, and the web application’s core routes.
+
+## Error Handling
+
+The application is designed to present actionable messages instead of exposing technical tracebacks.
+
+| Situation | Behavior |
+| :--- | :--- |
+| Invalid support email | Requests an address in a valid format or permits the field to remain blank |
+| Missing samples file | Reports the configured path and provides fallback guidance |
+| Invalid port | Requires a whole-number port between `1` and `65535` |
+| Port already in use | Advises closing the existing process or selecting another port |
+| Rejected Gemini API key | Falls back to the built-in offline reply engine |
+| Empty complaint | Requests a complaint before generating a reply |
+| Oversized complaint | Reports the limit and asks the user to shorten the message |
+
+## Cloud Deployment
+
+For deployment on Render or a similar platform:
+
+1. Connect the GitHub repository to the hosting platform.
+2. Configure environment variables using the names listed above.
+3. Set `GEMINI_API_KEY` only when Gemini integration is required.
+4. Deploy using `render.yaml` or the project’s `Procfile` configuration.
+5. Test the deployment after adding the public URL to browser and application settings.
+
+## Privacy and Operational Notes
+
+- Review every generated draft before sending it.
+- Do not submit passwords, payment credentials, or unnecessary personal data.
+- If Gemini is enabled, complaint text may be processed by Google's API under the applicable API terms and account settings.
+- A local API key may incur usage charges outside the applicable free-tier allowance.
+- The offline engine requires no API key and does not depend on a Gemini API request.
+
+## Repository Structure
+
+| Path | Purpose |
+| :--- | :--- |
+| `app.py` | Main Flask application |
+| `config.py` | Configuration loading and validation |
+| `templates/` | Web interface templates |
+| `config.env.example` | Example local configuration |
+| `.env.example` | Example environment variables |
+| `samples.json` | Built-in response examples |
+| `test_app.py` | Automated test suite |
+| `run.bat` | Windows local launcher |
+| `render.yaml` | Render deployment configuration |
+| `Procfile` | Hosting process configuration |
+
+## License
+
+Add your preferred license details here before distributing the project publicly.
