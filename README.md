@@ -182,3 +182,7 @@ For deployment on Render or a similar platform:
 ## License
 
 Add your preferred license details here before distributing the project publicly.
+
+## Auther
+
+Branham Simiyu 
